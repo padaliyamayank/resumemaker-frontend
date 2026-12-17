@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | ResumeForge</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* PAGE SWITCHING */
+        .dashboard-view {
+            display: none;
+        }
+
+        .dashboard-view.active-view {
+            display: block;
+        }
+
+        /* ACCOUNT FORMS */
+        .account-card {
+            margin-bottom: 24px;
+            padding: 28px;
+        }
+
+        .account-card form {
+            max-width: 550px;
+            margin-top: 20px;
+        }
+
+        .account-card label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+        }
+
+        .account-card input,
+        .account-card select,
+        .settings-card select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d8dce7;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .account-card button,
+        .settings-card button {
+            margin-top: 15px;
+        }
+
+        #profileMessage,
+        #passwordMessage,
+        #settingsMessage {
+            margin-top: 12px;
+        }
+
+        .settings-card {
+            margin-bottom: 22px;
+            padding: 28px;
+        }
+
+        .settings-card label {
+            display: block;
+            font-weight: 600;
+            margin: 20px 0 8px;
+        }
+
+        .nav-link.active {
+            background: rgba(99, 91, 255, 0.12);
+            color: #635bff;
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h1 class="logo">ResumeForge<span>.</span></h1>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active" data-view="dashboard">
+                ▦ Dashboard
+            </a>
+
+            <a href="#my-resumes" class="nav-link" data-view="my-resumes">
+                ▤ My Resumes
+            </a>
+
+            <a href="#templates" class="nav-link" data-view="templates">
+                ▧ Templates
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p class="menu-label">ACCOUNT</p>
+
+            <a href="#account" class="nav-link" data-view="account">
+                👤 My Account
+            </a>
+
+            <a href="#settings" class="nav-link" data-view="settings">
+                ⚙ Settings
+            </a>
+
+            <button id="logoutBtn" class="logout-btn">
+                ↪ Logout
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb" id="pageBreadcrumb">
+                    Workspace / Dashboard
+                </p>
+
+                <h2 id="pageTitle">Dashboard</h2>
+            </div>
+
+            <a href="#account" class="profile" id="profileLink">
+                <div class="avatar">U</div>
+                <span id="userName">My Account</span>
+            </a>
+
+        </header>
+
+
+        <!-- =================================
+             DASHBOARD VIEW
+        ================================== -->
+
+        <div id="dashboard" class="dashboard-view active-view">
+
+            <section class="welcome-card">
+
+                <div>
+                    <p class="eyebrow">YOUR CAREER STARTS HERE</p>
+
+                    <h2>Build a resume that opens doors.</h2>
+
+                    <p>
+                        Create a professional resume and showcase
+                        your skills with confidence.
+                    </p>
+
+                    <button id="createResumeBtn" class="primary-btn">
+                        + Create New Resume
+                    </button>
+                </div>
+
+                <div class="welcome-icon">CV</div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Resumes</p>
+                    <h2 id="resumeCount">0</h2>
+                    <span>Your saved resumes</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed</p>
+                    <h2 id="completedCount">0</h2>
+                    <span>Ready to share</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Drafts</p>
+                    <h2 id="draftCount">0</h2>
+                    <span>Work in progress</span>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- =================================
+             MY RESUMES VIEW
+        ================================== -->
+
+        <div id="my-resumes" class="dashboard-view resumes-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>My Resumes</h2>
+                    <p>Manage your professional documents.</p>
+                </div>
+
+                <button id="viewTemplatesBtn" class="secondary-btn">
+                    Explore Templates
+                </button>
+
+            </div>
+
+            <div id="resumeList" class="resume-grid">
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">＋</div>
+
+                    <h3>No resumes yet</h3>
+
+                    <p>
+                        Your resumes will appear here when you create them.
+                    </p>
+
+                    <button id="emptyCreateBtn" class="primary-btn">
+                        Create My First Resume
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             TEMPLATES VIEW
+        ================================== -->
+
+        <div id="templates" class="dashboard-view templates-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow templates-eyebrow">
+                        DESIGN YOUR FUTURE
+                    </p>
+
+                    <h2>Choose Your Resume Template</h2>
+
+                    <p>
+                        Select a design that represents your professional identity.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="template-grid">
+
+                <!-- CLASSIC -->
+                <div class="template-card">
+
+                    <div class="template-preview classic-preview">
+
+                        <div class="mini-classic">
+
+                            <div class="mini-classic-header">
+                                <h3>YOUR NAME</h3>
+                                <p>Professional Title</p>
+                                <span>Email · Phone · Location</span>
+                            </div>
+
+                            <div class="mini-line"></div>
+
+                            <h4>ABOUT ME</h4>
+                            <div class="mini-text"></div>
+                            <div class="mini-text short"></div>
+
+                            <h4>EDUCATION</h4>
+                            <div class="mini-text"></div>
+                            <div class="mini-text short"></div>
+
+                            <h4>SKILLS</h4>
+                            <div class="mini-text"></div>
+                            <div class="mini-text short"></div>
+
+                            <h4>EXPERIENCE</h4>
+                            <div class="mini-text"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <div class="template-title-row">
+                            <h3>Classic</h3>
+                            <span class="template-tag">ATS Friendly</span>
+                        </div>
+
+                        <p>
+                            A clean and simple black-and-white resume
+                            for a professional look.
+                        </p>
+
+                        <button class="use-template-btn" data-theme="classic">
+                            Use Template
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MODERN -->
+                <div class="template-card">
+
+                    <div class="template-preview modern-preview">
+
+                        <div class="mini-modern">
+
+                            <div class="mini-modern-sidebar">
+
+                                <div class="mini-photo"></div>
+
+                                <h3>YOUR NAME</h3>
+                                <p>Professional Title</p>
+
+                                <div class="mini-sidebar-line"></div>
+
+                                <span>CONTACT</span>
+
+                                <div class="mini-sidebar-text"></div>
+                                <div class="mini-sidebar-text"></div>
+                                <div class="mini-sidebar-text"></div>
+
+                                <span>SKILLS</span>
+
+                                <div class="mini-sidebar-text"></div>
+                                <div class="mini-sidebar-text"></div>
+                                <div class="mini-sidebar-text"></div>
+
+                            </div>
+
+                            <div class="mini-modern-content">
+
+                                <h4>ABOUT ME</h4>
+                                <div class="mini-modern-line"></div>
+                                <div class="mini-text"></div>
+                                <div class="mini-text"></div>
+
+                                <h4>EDUCATION</h4>
+                                <div class="mini-modern-line"></div>
+                                <div class="mini-text"></div>
+
+                                <h4>EXPERIENCE</h4>
+                                <div class="mini-modern-line"></div>
+                                <div class="mini-text"></div>
+                                <div class="mini-text short"></div>
+
+                                <h4>PROJECTS</h4>
+                                <div class="mini-modern-line"></div>
+                                <div class="mini-text"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <div class="template-title-row">
+                            <h3>Modern</h3>
+                            <span class="template-tag">Popular</span>
+                        </div>
+
+                        <p>
+                            A stylish two-column design with a navy sidebar
+                            and optional profile photo.
+                        </p>
+
+                        <button class="use-template-btn" data-theme="modern">
+                            Use Template
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- EXECUTIVE -->
+                <div class="template-card">
+
+                    <div class="template-preview executive-preview">
+
+                        <div class="mini-executive">
+
+                            <div class="mini-executive-header">
+
+                                <div class="mini-executive-photo"></div>
+
+                                <div>
+                                    <h3>YOUR NAME</h3>
+                                    <p>Executive Professional</p>
+                                </div>
+
+                            </div>
+
+                            <div class="mini-gold-line"></div>
+
+                            <h4>PROFESSIONAL SUMMARY</h4>
+                            <div class="mini-executive-text"></div>
+                            <div class="mini-executive-text"></div>
+
+                            <h4>EDUCATION</h4>
+                            <div class="mini-executive-text"></div>
+
+                            <h4>EXPERIENCE</h4>
+                            <div class="mini-executive-text"></div>
+                            <div class="mini-executive-text"></div>
+
+                            <h4>PROJECTS</h4>
+                            <div class="mini-executive-text"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="template-info">
+
+                        <div class="template-title-row">
+                            <h3>Executive</h3>
+                            <span class="template-tag">Premium Look</span>
+                        </div>
+
+                        <p>
+                            An elegant charcoal and gold design
+                            for a sophisticated professional appearance.
+                        </p>
+
+                        <button class="use-template-btn" data-theme="executive">
+                            Use Template
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             MY ACCOUNT VIEW
+        ================================== -->
+
+        <div id="account" class="dashboard-view resumes-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">PERSONAL INFORMATION</p>
+                    <h2>My Account</h2>
+                    <p>Manage your ResumeForge account details.</p>
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE FORM -->
+            <div class="stat-card account-card">
+
+                <h3>Profile Information</h3>
+
+                <p>Update your name and email address.</p>
+
+                <form id="profileForm">
+
+                    <label for="accountName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="accountName"
+                        placeholder="Enter your name"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="accountEmail">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="accountEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                    <button type="submit" class="primary-btn">
+                        Save Profile
+                    </button>
+
+                    <p id="profileMessage" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- PASSWORD FORM -->
+            <div class="stat-card account-card">
+
+                <h3>Change Password</h3>
+
+                <p>Protect your account with a strong password.</p>
+
+                <form id="passwordForm">
+
+                    <label for="currentPassword">
+                        Current Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="currentPassword"
+                        placeholder="Enter current password"
+                        required
+                    >
+
+                    <label for="newPassword">
+                        New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="newPassword"
+                        placeholder="Minimum 8 characters"
+                        minlength="8"
+                        required
+                    >
+
+                    <label for="confirmPassword">
+                        Confirm New Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm new password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button type="submit" class="primary-btn">
+                        Update Password
+                    </button>
+
+                    <p id="passwordMessage" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             SETTINGS VIEW
+        ================================== -->
+
+        <div id="settings" class="dashboard-view resumes-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">PERSONALIZE YOUR WORKSPACE</p>
+
+                    <h2>Settings</h2>
+
+                    <p>Customize your ResumeForge experience.</p>
+                </div>
+
+            </div>
+
+
+            <!-- APPEARANCE -->
+            <div class="stat-card settings-card">
+
+                <h3>Appearance</h3>
+
+                <p>Choose how ResumeForge looks on your screen.</p>
+
+                <label for="appearanceSelect">
+                    Display Mode
+                </label>
+
+                <select id="appearanceSelect">
+                    <option value="light">Light Mode</option>
+                    <option value="dark">Dark Mode</option>
+                </select>
+
+            </div>
+
+
+            <!-- DEFAULT TEMPLATE -->
+            <div class="stat-card settings-card">
+
+                <h3>Resume Preferences</h3>
+
+                <p>Choose your preferred default resume template.</p>
+
+                <label for="defaultTemplate">
+                    Default Resume Template
+                </label>
+
+                <select id="defaultTemplate">
+                    <option value="classic">Classic</option>
+                    <option value="modern">Modern</option>
+                    <option value="executive">Executive</option>
+                </select>
+
+                <button id="saveSettingsBtn" class="primary-btn">
+                    Save Settings
+                </button>
+
+                <p id="settingsMessage" aria-live="polite"></p>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="dashboard-footer">
+            ResumeForge · Build your future, one resume at a time.
+        </footer>
+
+    </main>
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

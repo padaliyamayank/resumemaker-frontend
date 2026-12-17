@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeForge - Resume Builder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="editor-page">
+
+    <!-- HEADER -->
+    <header class="editor-header">
+        <h1>ResumeForge<span>.</span></h1>
+        <a href="dashboard.html">← Back to Dashboard</a>
+    </header>
+
+
+    <main class="editor-layout">
+
+        <!-- ================================= -->
+        <!-- RESUME DETAILS FORM -->
+        <!-- ================================= -->
+
+        <section class="editor-form">
+
+            <h2>Build Your Resume</h2>
+
+            <p class="editor-subtitle">
+                Enter your details and see your resume update live.
+            </p>
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <h3 class="form-section-title">Personal Information</h3>
+
+            <label for="fullName">Full Name</label>
+            <input
+                id="fullName"
+                type="text"
+                placeholder="e.g. Mayank Padaliya"
+            >
+
+            <label for="profilePhoto">Profile Photo (Optional)</label>
+            <input
+                id="profilePhoto"
+                type="file"
+                accept="image/*"
+            >
+
+            <label for="jobTitle">Role or Career Title</label>
+            <input
+                id="jobTitle"
+                type="text"
+                placeholder="e.g. BCA Student | Aspiring Developer"
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+            >
+
+            <label for="phone">Phone Number</label>
+            <input
+                id="phone"
+                type="tel"
+                placeholder="Enter your phone number"
+            >
+
+            <label for="location">Location</label>
+            <input
+                id="location"
+                type="text"
+                placeholder="City, State"
+            >
+
+
+            <!-- ABOUT ME -->
+
+            <h3 class="form-section-title">About Me</h3>
+
+            <label for="summary">Professional Introduction</label>
+
+            <textarea
+                id="summary"
+                rows="4"
+                placeholder="Introduce yourself, your education, interests, and career goals."
+            ></textarea>
+
+
+            <!-- EDUCATION -->
+
+            <h3 class="form-section-title">Education</h3>
+
+            <label for="education">Education Details</label>
+
+            <textarea
+                id="education"
+                rows="4"
+                placeholder="Degree | College | Graduation Year"
+            ></textarea>
+
+
+            <!-- SKILLS -->
+
+            <h3 class="form-section-title">Skills</h3>
+
+            <label for="skills">Your Skills</label>
+
+            <textarea
+                id="skills"
+                rows="4"
+                placeholder="HTML, CSS, JavaScript, Python, SQL"
+            ></textarea>
+
+
+            <!-- PROJECTS -->
+
+            <h3 class="form-section-title">Projects</h3>
+
+            <p class="editor-subtitle">
+                Add all your academic and personal projects.
+            </p>
+
+            <div id="projectsContainer">
+
+                <div class="repeatable-item project-item">
+
+                    <label>Project Name</label>
+
+                    <input
+                        type="text"
+                        class="project-name"
+                        placeholder="e.g. ResumeForge"
+                    >
+
+                    <label>Technologies Used</label>
+
+                    <input
+                        type="text"
+                        class="project-tech"
+                        placeholder="HTML, CSS, JavaScript"
+                    >
+
+                    <label>Project Description</label>
+
+                    <textarea
+                        class="project-description"
+                        rows="3"
+                        placeholder="What did you build? What does it do?"
+                    ></textarea>
+
+                    <button
+                        type="button"
+                        class="remove-entry-btn remove-project-btn"
+                    >
+                        Remove Project
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                id="addProjectBtn"
+                type="button"
+                class="add-entry-btn"
+            >
+                + Add Another Project
+            </button>
+
+
+            <!-- EXPERIENCE -->
+
+            <h3 class="form-section-title">
+                Internships & Experience
+            </h3>
+
+            <p class="editor-subtitle">
+                Add internships, jobs, or practical experience.
+            </p>
+
+            <div id="experienceContainer">
+
+                <div class="repeatable-item experience-item">
+
+                    <label>Role / Job Title</label>
+
+                    <input
+                        type="text"
+                        class="experience-role"
+                        placeholder="e.g. Web Development Intern"
+                    >
+
+                    <label>Company / Organization</label>
+
+                    <input
+                        type="text"
+                        class="experience-company"
+                        placeholder="Company name"
+                    >
+
+                    <label>Start Date</label>
+
+                    <input
+                        type="text"
+                        class="experience-start"
+                        placeholder="e.g. June 2026"
+                    >
+
+                    <label>End Date</label>
+
+                    <input
+                        type="text"
+                        class="experience-end"
+                        placeholder="e.g. August 2026 or Present"
+                    >
+
+                    <label>Responsibilities / Work Description</label>
+
+                    <textarea
+                        class="experience-description"
+                        rows="3"
+                        placeholder="Describe what you worked on or learned."
+                    ></textarea>
+
+                    <button
+                        type="button"
+                        class="remove-entry-btn remove-experience-btn"
+                    >
+                        Remove Experience
+                    </button>
+
+                </div>
+
+            </div>
+
+            <button
+                id="addExperienceBtn"
+                type="button"
+                class="add-entry-btn"
+            >
+                + Add Internship / Experience
+            </button>
+
+
+            <!-- AI BUTTON -->
+
+            <button
+                id="aiSummaryBtn"
+                type="button"
+                class="ai-btn"
+            >
+                ✨ Improve About Me with AI
+            </button>
+
+            <p id="editorMessage" aria-live="polite"></p>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- PREVIEW SECTION -->
+        <!-- ================================= -->
+
+        <section class="preview-section">
+
+
+            <!-- THEME SELECTOR -->
+
+            <section class="theme-selection">
+
+                <h2>Choose Resume Theme</h2>
+
+                <label for="themeSelect">
+                    Select a design:
+                </label>
+
+                <select id="themeSelect">
+
+                    <option value="classic">Classic</option>
+
+                    <option value="modern">Modern</option>
+
+                    <option value="executive">Executive</option>
+
+                </select>
+
+            </section>
+
+
+            <!-- PREVIEW HEADING -->
+
+            <div class="preview-heading">
+
+                <h2>Live Preview</h2>
+
+                <div class="preview-actions">
+
+                    <button id="saveResumeBtn" type="button">
+                        Save Resume
+                    </button>
+
+                    <button id="printBtn" type="button">
+                        Download / Print PDF
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESUME PAPER -->
+
+            <article id="resumePreview" class="resume-paper theme-classic">
+
+
+                <!-- PROFILE HEADER -->
+
+                <div class="resume-profile">
+
+                    <img
+                        id="previewPhoto"
+                        src=""
+                        alt="Profile Photo"
+                        hidden
+                    >
+
+                    <div class="resume-profile-details">
+
+                        <h1 id="previewName">Your Name</h1>
+
+                        <h3 id="previewTitle">
+                            Your Role or Career Title
+                        </h3>
+
+                        <p id="previewContact" class="preview-contact">
+                            Email · Phone · Location
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <hr>
+
+
+                <!-- ABOUT ME -->
+
+                <section
+                    id="previewAboutSection"
+                    class="resume-section"
+                    hidden
+                >
+
+                    <h2>About Me</h2>
+
+                    <p id="previewSummary"></p>
+
+                </section>
+
+
+                <!-- EDUCATION -->
+
+                <section
+                    id="previewEducationSection"
+                    class="resume-section"
+                    hidden
+                >
+
+                    <h2>Education</h2>
+
+                    <div class="resume-box">
+                        <p id="previewEducation"></p>
+                    </div>
+
+                </section>
+
+
+                <!-- SKILLS -->
+
+                <section
+                    id="previewSkillsSection"
+                    class="resume-section"
+                    hidden
+                >
+
+                    <h2>Skills</h2>
+
+                    <div class="resume-box">
+                        <p id="previewSkills"></p>
+                    </div>
+
+                </section>
+
+
+                <!-- EXPERIENCE -->
+
+                <section
+                    id="previewExperienceSection"
+                    class="resume-section"
+                    hidden
+                >
+
+                    <h2>Internships & Experience</h2>
+
+                    <div id="previewExperience"></div>
+
+                </section>
+
+
+                <!-- PROJECTS -->
+
+                <section
+                    id="previewProjectsSection"
+                    class="resume-section"
+                    hidden
+                >
+
+                    <h2>Projects</h2>
+
+                    <div id="previewProjects"></div>
+
+                </section>
+
+
+            </article>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="resume-editor.js"></script>
+
+</body>
+
+</html>
